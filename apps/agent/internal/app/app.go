@@ -64,11 +64,7 @@ func (a *App) Run(ctx context.Context) error {
 		logger.Info("identity loaded", "id", id.ID, "path", cfg.Agent.IdentityFile)
 	}
 
-	socket := cfg.Docker.Socket
-	if socket == "" {
-		socket = docker.DefaultSocket()
-	}
-
+	socket := docker.ResolveSocket(cfg.Docker.Socket)
 	dockerAvailable := docker.SocketExists(socket)
 	var dockerService *docker.Service
 	var dockerClient *docker.Client

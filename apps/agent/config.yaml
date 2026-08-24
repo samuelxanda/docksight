@@ -9,8 +9,8 @@ server:
   url: ws://127.0.0.1:3000/agents
 
 docker:
-  # Leave empty to use the platform default.
-  # This check is existence-only — no Docker API calls.
+  # Leave empty to auto-detect: DOCKER_HOST (unix://), /var/run/docker.sock,
+  # then $HOME/.docker/desktop/docker.sock. Existence-only — no Docker API calls.
   socket: ""
 
 logging:

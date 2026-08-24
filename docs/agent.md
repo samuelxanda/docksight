@@ -60,7 +60,7 @@ logging:
 | `agent.data_dir` | `/etc/docksight-agent` | Working directory for agent state |
 | `agent.identity_file` | `<data_dir>/identity.json` | Where the UUID is persisted |
 | `server.url` | — | Platform WebSocket endpoint. Required unless `AGENT_SERVER_URL` is set. |
-| `docker.socket` | `/var/run/docker.sock` | Engine socket. On Windows, `\\.\pipe\docker_engine`. |
+| `docker.socket` | `/var/run/docker.sock` | Engine socket. If that path is missing, the agent also tries `DOCKER_HOST` (`unix://`) and `$HOME/.docker/desktop/docker.sock`. On Windows, `\\.\pipe\docker_engine`. |
 | `logging.level` | `info` | `debug`, `info`, `warn`, `error` |
 
 Apply changes with:
